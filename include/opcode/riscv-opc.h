@@ -4089,6 +4089,24 @@
 #define MASK_SMT_VPACK_VV 0xfe0040ff
 #define MATCH_SMT_VUPACK_VV 0x6600402b
 #define MASK_SMT_VUPACK_VV 0xfe0040ff
+/* Qinheng QingKe (Wch) instructions. */
+/* Xwchc compressed opcodes.  */
+#define MATCH_QK_LBU 0x2000
+#define MASK_QK_LBU 0xe003
+#define MATCH_QK_LHU 0x2002
+#define MASK_QK_LHU 0xe003
+#define MATCH_QK_SB 0xa000
+#define MASK_QK_SB 0xe003
+#define MATCH_QK_SH 0xa002
+#define MASK_QK_SH 0xe003
+#define MATCH_QK_LBUSP 0x8000
+#define MASK_QK_LBUSP 0xf863
+#define MATCH_QK_LHUSP 0x8020
+#define MASK_QK_LHUSP 0xf863
+#define MATCH_QK_SBSP 0x8040
+#define MASK_QK_SBSP 0xf863
+#define MATCH_QK_SHSP 0x8060
+#define MASK_QK_SHSP 0xf863
 /* Unprivileged Counter/Timers CSR addresses.  */
 #define CSR_CYCLE 0xc00
 #define CSR_TIME 0xc01
@@ -5296,6 +5314,15 @@ DECLARE_INSN(mips_ehb, MATCH_MIPS_EHB, MASK_MIPS_EHB)
 DECLARE_INSN(mips_ihb, MATCH_MIPS_IHB, MASK_MIPS_IHB)
 DECLARE_INSN(mips_pause, MATCH_MIPS_PAUSE, MASK_MIPS_PAUSE)
 DECLARE_INSN(mips_pref, MATCH_MIPS_PREF, MASK_MIPS_PREF)
+/* Vendor-specific (Qinheng QingKe Xwchc) instructions. */
+DECLARE_INSN(qk_c_lbu, MATCH_QK_LBU, MASK_QK_LBU)
+DECLARE_INSN(qk_c_lhu, MATCH_QK_LHU, MASK_QK_LHU)
+DECLARE_INSN(qk_c_sb, MATCH_QK_SB, MASK_QK_SB)
+DECLARE_INSN(qk_c_sh, MATCH_QK_SH, MASK_QK_SH)
+DECLARE_INSN(qk_c_lbusp, MATCH_QK_LBUSP, MASK_QK_LBUSP)
+DECLARE_INSN(qk_c_lhusp, MATCH_QK_LHUSP, MASK_QK_LHUSP)
+DECLARE_INSN(qk_c_sbsp, MATCH_QK_SBSP, MASK_QK_SBSP)
+DECLARE_INSN(qk_c_shsp, MATCH_QK_SHSP, MASK_QK_SHSP)
 #endif /* DECLARE_INSN */
 #ifdef DECLARE_CSR
 /* Unprivileged Counter/Timers CSRs.  */
